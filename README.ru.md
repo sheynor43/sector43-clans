@@ -22,11 +22,7 @@
 - Серверный конфиг: длина названия и тега, лимит участников, окраска ника, friendly fire и срок приглашения.
 - `/resize`: игроки с правом меняют свой рост (ванильный атрибут `minecraft:scale`), как плагин ResizePlayers.
 - Тег клана пишется в **суффикс LuckPerms**, поэтому его показывают моды чата и таба (например, FlectonePulse) рядом с префиксом ранга.
-- Правила сервера из 1-го сезона Sector 43 (каждое отключается в конфиге):
-  - **Ад и Энд закрыты**, пока администратор их не откроет: `/worldtoggle nether|end open|close`;
-  - **элитры запрещены в Энде**: снимаются в инвентарь, а если места нет — выпадают;
-  - **перегрев в Аду**: шкала жары над хотбаром убывает примерно за минуту, на нуле игрок горит. Спасают зелье огнестойкости, бутылка воды и уход из Ада, «Защита от огня» на броне замедляет перегрев;
-  - **пропуск ночи**: при старте сервера ставится процент спящих игроков (по умолчанию 50%).
+- **Пропуск ночи** (правило 1-го сезона): при старте сервера ставится процент спящих игроков (по умолчанию 50%, `sleepPercentage`). Закрытие Ада/Энда и запрет элитр в Энде переехали в [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11), перегрев в Аду — в [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11).
 
 ## Требования
 
@@ -42,7 +38,7 @@
 
 1. Скачай `sector43clans-<версия>.jar` из [Releases](https://github.com/sheynor43/sector43-clans/releases).
 2. Положи его в папку `mods/` на сервере.
-3. Запусти сервер. При первом запуске появится конфиг `world/serverconfig/sector43clans-server.toml`.
+3. Запусти сервер. При первом запуске появится конфиг `config/sector43clans-server.toml`.
 4. Выдай право на создание кланов (см. [Права](#права)).
 
 ## Команды
@@ -67,8 +63,6 @@
 | `/resize <рост>` | `sector43clans.resize` | Изменить рост в блоках (обычный — 1.8, пределы в конфиге) |
 | `/resize reset` | `sector43clans.resize` | Вернуть обычный рост |
 | `/resize <рост> <игрок>` | `sector43clans.resize.others` | Изменить рост другому игроку |
-| `/worldtoggle` | `sector43clans.worldtoggle` | Показать, открыты ли Ад и Энд |
-| `/worldtoggle nether\|end open\|close` | `sector43clans.worldtoggle` | Открыть или закрыть Ад или Энд |
 
 Игрок может состоять только в одном клане. Лидер не может выйти, пока в клане есть другие участники: сначала нужно передать лидерство или распустить клан.
 
@@ -83,7 +77,6 @@
 | `sector43clans.admin` | операторы | Команды `/clan admin` |
 | `sector43clans.resize` | операторы | `/resize` для себя |
 | `sector43clans.resize.others` | операторы | `/resize` для других игроков |
-| `sector43clans.worldtoggle` | операторы | `/worldtoggle` |
 
 Пример для LuckPerms, чтобы кланы могли создавать только VIP и выше:
 
@@ -98,7 +91,7 @@
 
 ## Настройки
 
-`world/serverconfig/sector43clans-server.toml`:
+`config/sector43clans-server.toml`:
 
 | Параметр | По умолчанию | Описание |
 |---|---|---|
@@ -111,11 +104,6 @@
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | Пределы роста для `/resize` в блоках |
 | `luckpermsSuffix` | true | Писать тег клана в суффикс LuckPerms |
 | `sleepPercentage` | 50 | Процент спящих для пропуска ночи; `-1` — не менять |
-| `noElytraInEnd` | true | Снимать элитры в Энде |
-| `netherHeat` | true | Перегрев в Аду |
-| `netherHeatMax`, `netherHeatDepletionInterval`, `netherHeatDepletionAmount` | 300, 40, 10 | Скорость перегрева: 300 / 10 × 40 тиков ≈ 60 секунд |
-| `netherHeatFireProtectionBonus` | 0.5 | Насколько каждый уровень «Защиты от огня» замедляет перегрев |
-| `netherHeatDamageInterval`, `netherHeatDamage`, `netherHeatFireTicks` | 20, 2.0, 60 | Урон и поджог при перегреве |
 
 ## Как это устроено
 

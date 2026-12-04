@@ -22,11 +22,7 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 - A server config for name and tag length, member limit, name coloring, friendly fire and invite timeout.
 - `/resize`: players with permission can change their height (vanilla `minecraft:scale` attribute), like the ResizePlayers plugin.
 - The clan tag is written to the player's **LuckPerms suffix**, so chat and tab-list mods (e.g. FlectonePulse) show it next to the rank prefix.
-- Sector 43 season 1 server rules (each can be turned off in the config):
-  - **Nether and End are closed** until an admin opens them: `/worldtoggle nether|end open|close`;
-  - **no elytra in the End**: moved to the inventory, or dropped if it is full;
-  - **Nether overheat**: a heat gauge above the hotbar runs out in about a minute, then the player burns. Fire Resistance, a water bottle or leaving the Nether help; Fire Protection on armor slows it down;
-  - **skipping the night**: the sleeping-players percentage is set on server start (50% by default).
+- **Skipping the night** (season 1 rule): the sleeping-players percentage is set on server start (50% by default, `sleepPercentage`). Closing the Nether/End and the End elytra ban moved to [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11), Nether overheat to [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11).
 
 ## Requirements
 
@@ -42,7 +38,7 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 
 1. Download `sector43clans-<version>.jar` from [Releases](https://github.com/sheynor43/sector43-clans/releases).
 2. Put it in your server's `mods/` folder.
-3. Start the server. The config `world/serverconfig/sector43clans-server.toml` is created on first launch.
+3. Start the server. The config `config/sector43clans-server.toml` is created on first launch.
 4. Grant the permission to create clans (see [Permissions](#permissions)).
 
 ## Commands
@@ -67,8 +63,6 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 | `/resize <height>` | `sector43clans.resize` | Set your height in blocks (default 1.8, limits from config) |
 | `/resize reset` | `sector43clans.resize` | Back to normal height |
 | `/resize <height> <player>` | `sector43clans.resize.others` | Set another player's height |
-| `/worldtoggle` | `sector43clans.worldtoggle` | Show whether the Nether and End are open |
-| `/worldtoggle nether\|end open\|close` | `sector43clans.worldtoggle` | Open or close the Nether or End |
 
 A player can be in only one clan at a time. A leader can't leave while other members remain: transfer leadership or disband the clan first.
 
@@ -83,7 +77,6 @@ The mod registers its permissions through the NeoForge Permission API, so LuckPe
 | `sector43clans.admin` | operators | `/clan admin` commands |
 | `sector43clans.resize` | operators | `/resize` for yourself |
 | `sector43clans.resize.others` | operators | `/resize` for other players |
-| `sector43clans.worldtoggle` | operators | `/worldtoggle` |
 
 Example with LuckPerms. Only VIP and higher groups can create clans:
 
@@ -98,7 +91,7 @@ Groups that inherit from `vip` get the permission automatically.
 
 ## Configuration
 
-`world/serverconfig/sector43clans-server.toml`:
+`config/sector43clans-server.toml`:
 
 | Option | Default | Description |
 |---|---|---|
@@ -111,11 +104,6 @@ Groups that inherit from `vip` get the permission automatically.
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | `/resize` height limits in blocks |
 | `luckpermsSuffix` | true | Write the clan tag to the LuckPerms suffix |
 | `sleepPercentage` | 50 | Sleeping-players percentage to skip the night; `-1` keeps the world's value |
-| `noElytraInEnd` | true | Take elytras off in the End |
-| `netherHeat` | true | Nether overheat |
-| `netherHeatMax`, `netherHeatDepletionInterval`, `netherHeatDepletionAmount` | 300, 40, 10 | Overheat speed: 300 / 10 × 40 ticks ≈ 60 seconds |
-| `netherHeatFireProtectionBonus` | 0.5 | How much each Fire Protection level slows overheating |
-| `netherHeatDamageInterval`, `netherHeatDamage`, `netherHeatFireTicks` | 20, 2.0, 60 | Damage and fire when overheated |
 
 ## How it works
 
