@@ -28,10 +28,7 @@ public class Sector43Clans {
             ClanCommands.register(event.getDispatcher());
             ResizeCommand.register(event.getDispatcher());
         });
-        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> {
-            ClanManager.syncAll(event.getServer());
-            ServerRules.onServerStarted(event.getServer());
-        });
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> ClanManager.syncAll(event.getServer()));
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> ClanManager.clearInvites());
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {

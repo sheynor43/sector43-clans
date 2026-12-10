@@ -22,7 +22,7 @@
 - Серверный конфиг: длина названия и тега, лимит участников, окраска ника, friendly fire и срок приглашения.
 - `/resize`: игроки с правом меняют свой рост (ванильный атрибут `minecraft:scale`), как плагин ResizePlayers.
 - Тег клана пишется в **суффикс LuckPerms**, поэтому его показывают моды чата и таба (например, FlectonePulse) рядом с префиксом ранга.
-- **Пропуск ночи** (правило 1-го сезона): при старте сервера ставится процент спящих игроков (по умолчанию 50%, `sleepPercentage`). Закрытие Ада/Энда и запрет элитр в Энде переехали в [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11), перегрев в Аду — в [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11).
+- Правила мира 1-го сезона вынесены в отдельные моды: [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11) (закрытые Ад и Энд, запрет элитр в Энде), [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11) и [SleepVote](https://github.com/sheynor43/SleepVote-1.21.11) (голосование за пропуск ночи).
 
 ## Требования
 
@@ -103,7 +103,6 @@
 | `inviteTimeoutSeconds` | 300 | Сколько секунд действует приглашение |
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | Пределы роста для `/resize` в блоках |
 | `luckpermsSuffix` | true | Писать тег клана в суффикс LuckPerms |
-| `sleepPercentage` | 50 | Процент спящих для пропуска ночи; `-1` — не менять |
 
 ## Как это устроено
 

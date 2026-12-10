@@ -22,7 +22,7 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 - A server config for name and tag length, member limit, name coloring, friendly fire and invite timeout.
 - `/resize`: players with permission can change their height (vanilla `minecraft:scale` attribute), like the ResizePlayers plugin.
 - The clan tag is written to the player's **LuckPerms suffix**, so chat and tab-list mods (e.g. FlectonePulse) show it next to the rank prefix.
-- **Skipping the night** (season 1 rule): the sleeping-players percentage is set on server start (50% by default, `sleepPercentage`). Closing the Nether/End and the End elytra ban moved to [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11), Nether overheat to [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11).
+- Season 1 world rules live in separate mods: [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11) (closed Nether/End, no elytra in the End), [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11) and [SleepVote](https://github.com/sheynor43/SleepVote-1.21.11) (vote to skip the night).
 
 ## Requirements
 
@@ -103,7 +103,6 @@ Groups that inherit from `vip` get the permission automatically.
 | `inviteTimeoutSeconds` | 300 | How long an invitation stays valid |
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | `/resize` height limits in blocks |
 | `luckpermsSuffix` | true | Write the clan tag to the LuckPerms suffix |
-| `sleepPercentage` | 50 | Sleeping-players percentage to skip the night; `-1` keeps the world's value |
 
 ## How it works
 

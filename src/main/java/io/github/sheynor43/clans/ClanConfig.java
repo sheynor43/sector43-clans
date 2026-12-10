@@ -42,9 +42,5 @@ public class ClanConfig {
             .comment("Записывать тег клана в суффикс LuckPerms, чтобы его показывали FlectonePulse и другие моды чата/таба")
             .define("luckpermsSuffix", true);
 
-    public static final ModConfigSpec.IntValue SLEEP_PERCENTAGE = BUILDER
-            .comment("Сколько процентов игроков должно лечь спать, чтобы пропустить ночь (ставится при старте сервера). -1 — не трогать")
-            .defineInRange("sleepPercentage", 50, -1, 100);
-
     static final ModConfigSpec SPEC = BUILDER.build();
 }
