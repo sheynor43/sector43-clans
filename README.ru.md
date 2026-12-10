@@ -21,6 +21,7 @@
 - Кланы сохраняются вместе с миром и переживают перезапуск.
 - Серверный конфиг: длина названия и тега, лимит участников, окраска ника, friendly fire и срок приглашения.
 - `/resize`: игроки с правом меняют свой рост (ванильный атрибут `minecraft:scale`), как плагин ResizePlayers.
+- Вайтлист по нику (`/swl`), как плагин SimpleWhitelist. В отличие от ванильного он проверяет ники, а не UUID, поэтому работает там, где у лицензии и пиратов разные UUID (например, с MixAuth). По умолчанию выключен.
 - Тег клана пишется в **суффикс LuckPerms**, поэтому его показывают моды чата и таба (например, FlectonePulse) рядом с префиксом ранга.
 - Правила мира 1-го сезона вынесены в отдельные моды: [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11) (закрытые Ад и Энд, запрет элитр в Энде), [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11) и [SleepVote](https://github.com/sheynor43/SleepVote-1.21.11) (голосование за пропуск ночи).
 
@@ -63,6 +64,10 @@
 | `/resize <рост>` | `sector43clans.resize` | Изменить рост в блоках (обычный — 1.8, пределы в конфиге) |
 | `/resize reset` | `sector43clans.resize` | Вернуть обычный рост |
 | `/resize <рост> <игрок>` | `sector43clans.resize.others` | Изменить рост другому игроку |
+| `/swl add\|remove <ник>` | `sector43clans.whitelist` | Добавить или убрать ник из вайтлиста |
+| `/swl list` | `sector43clans.whitelist` | Показать вайтлист |
+| `/swl enable\|disable` | `sector43clans.whitelist` | Включить или выключить вайтлист |
+| `/swl reload` | `sector43clans.whitelist` | Перечитать `whitelist.txt` |
 
 Игрок может состоять только в одном клане. Лидер не может выйти, пока в клане есть другие участники: сначала нужно передать лидерство или распустить клан.
 
@@ -77,6 +82,7 @@
 | `sector43clans.admin` | операторы | Команды `/clan admin` |
 | `sector43clans.resize` | операторы | `/resize` для себя |
 | `sector43clans.resize.others` | операторы | `/resize` для других игроков |
+| `sector43clans.whitelist` | операторы | Команды `/swl` |
 
 Пример для LuckPerms, чтобы кланы могли создавать только VIP и выше:
 
@@ -102,6 +108,7 @@
 | `friendlyFire` | true | Могут ли участники клана бить друг друга |
 | `inviteTimeoutSeconds` | 300 | Сколько секунд действует приглашение |
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | Пределы роста для `/resize` в блоках |
+| `whitelist` | false | Пускать только ники из `config/sector43clans/whitelist.txt` (по одному в строке, регистр не важен) и операторов |
 | `luckpermsSuffix` | true | Писать тег клана в суффикс LuckPerms |
 
 ## Как это устроено

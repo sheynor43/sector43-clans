@@ -42,5 +42,9 @@ public class ClanConfig {
             .comment("Записывать тег клана в суффикс LuckPerms, чтобы его показывали FlectonePulse и другие моды чата/таба")
             .define("luckpermsSuffix", true);
 
+    public static final ModConfigSpec.BooleanValue WHITELIST = BUILDER
+            .comment("Whitelist по нику (config/sector43clans/whitelist.txt): пускать только игроков из списка и операторов. Меняется командой /swl enable|disable")
+            .define("whitelist", false);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 }

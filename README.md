@@ -21,6 +21,7 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 - Clans are saved with the world and survive restarts.
 - A server config for name and tag length, member limit, name coloring, friendly fire and invite timeout.
 - `/resize`: players with permission can change their height (vanilla `minecraft:scale` attribute), like the ResizePlayers plugin.
+- Name-based whitelist (`/swl`), like the SimpleWhitelist plugin. Unlike the vanilla whitelist it checks nicknames, not UUIDs, so it works on servers where licensed and offline players have different UUIDs (e.g. with MixAuth). Off by default.
 - The clan tag is written to the player's **LuckPerms suffix**, so chat and tab-list mods (e.g. FlectonePulse) show it next to the rank prefix.
 - Season 1 world rules live in separate mods: [WorldToggle](https://github.com/sheynor43/Worldtoggle-1.21.11) (closed Nether/End, no elytra in the End), [NetherOverheat](https://github.com/sheynor43/Netheroverheat-1.21.11) and [SleepVote](https://github.com/sheynor43/SleepVote-1.21.11) (vote to skip the night).
 
@@ -63,6 +64,10 @@ Players can create a clan, pick a tag and a color, and invite friends. The clan 
 | `/resize <height>` | `sector43clans.resize` | Set your height in blocks (default 1.8, limits from config) |
 | `/resize reset` | `sector43clans.resize` | Back to normal height |
 | `/resize <height> <player>` | `sector43clans.resize.others` | Set another player's height |
+| `/swl add\|remove <name>` | `sector43clans.whitelist` | Add or remove a nickname from the whitelist |
+| `/swl list` | `sector43clans.whitelist` | Show the whitelist |
+| `/swl enable\|disable` | `sector43clans.whitelist` | Turn the whitelist on or off |
+| `/swl reload` | `sector43clans.whitelist` | Re-read `whitelist.txt` |
 
 A player can be in only one clan at a time. A leader can't leave while other members remain: transfer leadership or disband the clan first.
 
@@ -77,6 +82,7 @@ The mod registers its permissions through the NeoForge Permission API, so LuckPe
 | `sector43clans.admin` | operators | `/clan admin` commands |
 | `sector43clans.resize` | operators | `/resize` for yourself |
 | `sector43clans.resize.others` | operators | `/resize` for other players |
+| `sector43clans.whitelist` | operators | `/swl` commands |
 
 Example with LuckPerms. Only VIP and higher groups can create clans:
 
@@ -102,6 +108,7 @@ Groups that inherit from `vip` get the permission automatically.
 | `friendlyFire` | true | Whether clan members can damage each other |
 | `inviteTimeoutSeconds` | 300 | How long an invitation stays valid |
 | `resizeMinHeight` / `resizeMaxHeight` | 1.3 / 2.5 | `/resize` height limits in blocks |
+| `whitelist` | false | Only let in players listed in `config/sector43clans/whitelist.txt` (one nickname per line, case-insensitive) and operators |
 | `luckpermsSuffix` | true | Write the clan tag to the LuckPerms suffix |
 
 ## How it works

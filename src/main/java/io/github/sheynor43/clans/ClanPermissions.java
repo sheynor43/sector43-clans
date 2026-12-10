@@ -36,6 +36,11 @@ public final class ClanPermissions {
             Sector43Clans.MODID, "resize.others", PermissionTypes.BOOLEAN,
             (player, uuid, context) -> isOperator(player));
 
+    // sector43clans.whitelist — управлять вайтлистом (/swl)
+    public static final PermissionNode<Boolean> WHITELIST = new PermissionNode<>(
+            Sector43Clans.MODID, "whitelist", PermissionTypes.BOOLEAN,
+            (player, uuid, context) -> isOperator(player));
+
     private ClanPermissions() {}
 
     public static boolean has(ServerPlayer player, PermissionNode<Boolean> node) {
