@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Team;
 import net.neoforged.fml.ModList;
 
 /**
@@ -46,6 +47,8 @@ public final class ClanManager {
         team.setPlayerPrefix(Component.literal("[" + clan.tag + "] ").withStyle(clan.color));
         team.setColor(ClanConfig.COLOR_NAMES.getAsBoolean() ? clan.color : ChatFormatting.RESET);
         team.setAllowFriendlyFire(ClanConfig.FRIENDLY_FIRE.getAsBoolean());
+        // Ник над головой рисует FlectonePulse; ванильный ник команды дал бы вторую строку
+        team.setNameTagVisibility(Team.Visibility.NEVER);
 
         for (String name : new ArrayList<>(team.getPlayers())) {
             if (!clan.members.containsValue(name)) {
