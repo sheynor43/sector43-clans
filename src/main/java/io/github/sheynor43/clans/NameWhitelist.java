@@ -16,12 +16,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
+import net.minecraft.server.players.PlayerList;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.event.entity.player.PlayerNegotiationEvent;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Whitelist по нику, как плагин SimpleWhitelist в 1-м сезоне: работает и для лицензии, и для пиратов
@@ -62,18 +61,20 @@ public final class NameWhitelist {
         }
     }
 
-    /** Отключает игрока ещё на этапе входа, до того как он появится в мире и в чате. */
-    public static void onNegotiation(PlayerNegotiationEvent event) {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null || !ClanConfig.WHITELIST.getAsBoolean()) {
-            return;
+    /**
+     * Вызывается из PlayerListMixin при входе (PlayerList.canPlayerLogin). Возвращает причину отказа или null.
+     * Операторов пускает всегда.
+     */
+    public static @Nullable Component check(PlayerList playerList, NameAndId nameAndId) {
+        if (!ClanConfig.WHITELIST.getAsBoolean()) {
+            return null;
         }
-        String name = event.getProfile().name();
-        if (NAMES.contains(name) || server.getPlayerList().isOp(new NameAndId(event.getProfile()))) {
-            return;
+        String name = nameAndId.name();
+        if (NAMES.contains(name) || playerList.isOp(nameAndId)) {
+            return null;
         }
         Sector43Clans.LOGGER.info("Whitelist: не пущен {}", name);
-        event.getConnection().disconnect(Component.literal("Вас нет в вайтлисте!").withStyle(ChatFormatting.RED));
+        return Component.literal("Вас нет в вайтлисте!").withStyle(ChatFormatting.RED);
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {

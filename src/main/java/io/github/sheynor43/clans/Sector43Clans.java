@@ -8,7 +8,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerNegotiationEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -33,7 +32,6 @@ public class Sector43Clans {
         });
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> ClanManager.syncAll(event.getServer()));
         NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class, event -> NameWhitelist.load());
-        NeoForge.EVENT_BUS.addListener(PlayerNegotiationEvent.class, NameWhitelist::onNegotiation);
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> ClanManager.clearInvites());
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
